@@ -1,0 +1,163 @@
+{
+  "title": "Desk upgrade buy list",
+  "updated": "2026-03-14T09:30:00",
+  "currency": "USD",
+  "headline": "Buy the monitor and the drive today. Wait on the keyboard.",
+  "lede": "Sample data: these products, stores and prices are invented to show the format. Every row compares the asking price with what the item usually costs, so a big crossed-out number can't pass as a deal.",
+  "lists": [
+    {
+      "id": "desk",
+      "name": "Desk upgrade",
+      "sections": [
+        {
+          "id": "screen",
+          "name": "Monitor and mount",
+          "hint": "for a 27-inch main screen",
+          "items": [
+            {
+              "name": "27-inch 1440p OLED monitor, 240 Hz",
+              "price": 279.99,
+              "store": "Big-box store",
+              "url": "https://example.com/oled-27",
+              "verdict": "buy",
+              "history": {"low": 279.99, "avg": 341.5, "high": 449.99},
+              "checked": "2026-03-14",
+              "note": "Lowest price it has ever been, and it comes with a 3-year burn-in warranty. Use DisplayPort: its HDMI ports top out at 120 Hz.",
+              "links": [{"label": "Same panel from another brand, $269.99", "url": "https://example.com/oled-27-alt"}]
+            },
+            {
+              "name": "Dual monitor arm, gas spring",
+              "price": 54.99,
+              "store": "Amazon",
+              "url": "https://example.com/arm",
+              "verdict": "fair",
+              "history": {"low": 44.99, "avg": 56.2, "high": 74.99},
+              "checked": "2026-03-14",
+              "note": "Normal price. Holds 2 to 9 kg per arm, which covers the 3.9 kg monitor."
+            },
+            {
+              "name": "DisplayPort 1.4 cable, 10 ft, VESA certified",
+              "price": 15.99,
+              "qty": 2,
+              "store": "Amazon",
+              "url": "https://example.com/dp-cable",
+              "verdict": "bought",
+              "note": "Bought March 12. Long enough to route through the arm."
+            }
+          ]
+        },
+        {
+          "id": "storage",
+          "name": "Storage",
+          "items": [
+            {
+              "name": "12 TB NAS hard drive, open box, unused",
+              "price": 230,
+              "store": "Local pickup",
+              "condition": "open box",
+              "url": "https://example.com/local-drive",
+              "verdict": "haggle",
+              "priceNote": "$19 per TB; new is about $40",
+              "checked": "2026-03-14",
+              "note": "Half the per-terabyte price of a new drive. Before paying, look up the serial number on the maker's warranty page and check the drive's powered-on hours."
+            },
+            {
+              "name": "18 TB enterprise hard drive, recertified",
+              "price": 485,
+              "store": "Drive reseller",
+              "condition": "recertified",
+              "url": "https://example.com/recert-18tb",
+              "verdict": "fair",
+              "priceNote": "$26.94 per TB, 3-year warranty",
+              "checked": "2026-03-13",
+              "note": "The best warranty at this price. The same drive on a marketplace listing is $65 cheaper but only carries a 90-day guarantee."
+            },
+            {
+              "name": "8 TB NAS hard drive, new",
+              "price": 339.99,
+              "store": "Online retailer",
+              "url": "https://example.com/8tb-new",
+              "verdict": "skip",
+              "priceNote": "\"was $517\" is a markup",
+              "note": "The crossed-out price never existed: it has sold between $310 and $345 all year. At $42 per TB it loses to both rows above."
+            }
+          ]
+        },
+        {
+          "id": "input",
+          "name": "Keyboard and audio",
+          "items": [
+            {
+              "name": "Hall-effect keyboard, 65%",
+              "price": 279.99,
+              "store": "Maker's store",
+              "url": "https://example.com/keyboard",
+              "verdict": "wait",
+              "note": "Never discounted, and the maker restocks in small drops. Resale costs more than retail, so wait for the next drop."
+            },
+            {
+              "name": "Desktop DAC and headphone amp",
+              "price": 79.99,
+              "store": "Amazon",
+              "url": "https://example.com/dac",
+              "verdict": "buy",
+              "history": {"low": 79.99, "avg": 95.88, "high": 100.99},
+              "checked": "2026-03-14",
+              "note": "At its all-time low. Quiet enough for sensitive in-ear monitors and strong enough for full-size headphones."
+            }
+          ]
+        }
+      ],
+      "notes": [
+        {"title": "What fits", "body": "The motherboard has one M.2 slot and it is taken, so new drives must be SATA.\n\nThe case takes CPU coolers up to 165 mm tall."},
+        {"title": "Not covered", "body": "Local listings were searched within 25 miles. One store blocked automated checks, so its prices come from a deal roundup and are marked \"not checked live\"."}
+      ]
+    },
+    {
+      "id": "gifts",
+      "name": "Gifts",
+      "headline": "Two gifts left to buy.",
+      "lede": "Sample data. Gift ideas pulled from a shared wishlist, with the same price checks.",
+      "sections": [
+        {
+          "id": "mom",
+          "name": "Mom",
+          "items": [
+            {
+              "name": "Double watch winder, quiet motor",
+              "price": 33.14,
+              "store": "Amazon",
+              "url": "https://example.com/winder",
+              "verdict": "buy",
+              "history": {"low": 33.14, "avg": 39.29, "high": 42.49},
+              "checked": "2026-03-14",
+              "note": "She asked for a specific motor brand, which this listing only names in its photos, not its text. Pick the brown one."
+            }
+          ]
+        },
+        {
+          "id": "dad",
+          "name": "Dad",
+          "items": [
+            {
+              "name": "Kettlebell, 35 lb, vinyl coated",
+              "price": 49.99,
+              "store": "Amazon",
+              "url": "https://example.com/kettlebell",
+              "verdict": "bought",
+              "note": "Bought March 13. His first pick was sold out in this weight, so this is the closest match."
+            },
+            {
+              "name": "Swim fins, size M",
+              "price": 40,
+              "store": "Amazon",
+              "url": "https://example.com/fins",
+              "verdict": "wait",
+              "note": "The link he sent is a kids' size. The adult colour he wants only comes in M, so check his shoe size first."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

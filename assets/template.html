@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy list</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a price desk's working board. Verdict first, proof beside it, no hype.
+   IDEA: a railway departures board, but each row is one thing to buy.
+   PICTURE: the price hangs left in heavy numerals; a range bar shows where it sits between its low and high.
+   COLOUR and TYPE: white, black, one signal red for "buy now"; Archivo wide 800 over Archivo.
+   LAYOUT: strict left edge, thick rule over every section, filters in one bar, rows not cards. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#595959,#a8a8a8);
+ --hair:light-dark(#dcdcdc,#2c2c2c);--zone:light-dark(#f3f3f1,#1b1b1b);
+ --red:#e4002b;--red-ink:light-dark(#d10027,#ff5a74);
+ --wide:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--wide);overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+a{color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* masthead */
+.mast{padding-top:clamp(28px,5vw,60px)}
+.stamp{margin:0 0 14px;color:var(--mute);font-size:14px}
+h1{margin:0;max-width:24ch;font:800 clamp(30px,4.8vw,50px)/1.04 var(--wide);font-stretch:112%;letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:16px 0 0;max-width:68ch;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(24px,4vw,40px) 0 0;border-top:6px solid var(--ink)}
+.stat{padding:14px 16px 16px 0;border-bottom:1px solid var(--hair)}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--hair)}
+.stat b{display:block;font:800 clamp(26px,3.6vw,38px)/1 var(--wide);font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.hot b{color:var(--red-ink)}
+.stat span{display:block;margin-top:8px;font-weight:600}
+.stat em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+
+/* filter bar */
+.bar{margin-top:clamp(20px,3vw,32px);background:var(--bg);border-bottom:1px solid var(--hair);z-index:5}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 22px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;border-bottom:3px solid transparent;font:800 17px var(--wide);font-stretch:112%;color:var(--mute);text-decoration:none}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--red)}
+.chips{display:flex;flex:1 1 100%;flex-wrap:wrap;gap:8px;order:3}
+.bar .wrap:has(.tabs[hidden]) .chips{flex:1 1 340px;order:0}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:1.5px solid var(--hair);background:none;color:var(--ink);font:600 14px/1 var(--wide);white-space:nowrap;cursor:pointer}
+.chip i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true] i{color:inherit;opacity:.7}
+.find{flex:0 1 230px;margin-left:auto;min-height:40px;padding:0 12px;border:1.5px solid var(--hair);background:var(--bg);color:var(--ink);font:16px var(--wide)}
+.find:hover,.find:focus{border-color:var(--ink)}
+@media(pointer:coarse){.chip,.find{min-height:44px}}
+
+/* sections and rows */
+.sec{padding-top:clamp(28px,4vw,48px)}
+.sec>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding-top:12px;border-top:6px solid var(--ink)}
+h2{margin:0;font:800 clamp(22px,2.6vw,28px)/1.1 var(--wide);font-stretch:112%}
+.sec>header p{margin:0;color:var(--mute);font-size:15px}
+.sec>header .n{margin-left:auto;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:grid;grid-template:"price body tag" auto "price body meter" 1fr / 172px minmax(0,1fr) 236px;gap:10px 28px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.price{grid-area:price;font:800 30px/1 var(--wide);font-stretch:112%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{display:block;margin-top:7px;font:400 14px/1.3 var(--wide);font-stretch:100%;color:var(--mute);white-space:normal}
+.price small.under{color:var(--red-ink);font-weight:600}
+.body{grid-area:body}
+.name{font-size:17px;font-weight:700;line-height:1.3}
+.name a{text-decoration-color:var(--hair);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.name a:hover{text-decoration-color:var(--red)}
+.meta{margin-top:3px;color:var(--mute);font-size:14px}
+.note{margin:6px 0 0;max-width:68ch;font-size:15px}
+.more{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.more a{color:var(--ink);text-underline-offset:3px}
+.tag{grid-area:tag;justify-self:start;align-self:start;padding:6px 9px;border:1.5px solid currentColor;font:700 13px/1 var(--wide);white-space:nowrap}
+.tag.buy{background:var(--red);border-color:var(--red);color:#fff}
+.tag.fair{border-color:var(--hair)}
+.tag.wait,.tag.skip{color:var(--mute)}
+.tag.bought{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.meter{grid-area:meter;align-self:start}
+.track{position:relative;height:6px;margin:5px 0 9px;background:var(--zone)}
+.track u{position:absolute;top:-4px;width:2px;height:14px;background:var(--mute)}
+.track i{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--bg)}
+.scale{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:1.35;color:var(--mute);font-variant-numeric:tabular-nums}
+.scale span{display:flex;flex-direction:column}.scale span:nth-child(2){align-items:center}.scale span:last-child{align-items:flex-end}
+.scale b{font-weight:600;color:var(--ink)}
+.row.is-bought .price,.row.is-skip .price,.row.is-wait .price{color:var(--mute)}
+.row.is-bought .body{opacity:.62}
+.empty{padding:40px 0;color:var(--mute)}
+.empty button{margin-left:8px;min-height:40px;padding:0 12px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 14px var(--wide);cursor:pointer}
+
+/* notes and legend */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 40px;padding-top:6px}
+.notes h3{margin:14px 0 0;font-size:16px}
+.notes p{margin:4px 0 0;max-width:68ch;font-size:15px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 40px;margin:0;padding:16px 0 0}
+.legend div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:start}
+.legend dd{margin:0;font-size:14px;color:var(--mute)}
+.foot{padding-block:28px clamp(36px,6vw,72px);color:var(--mute);font-size:14px}
+
+@media(min-width:900px){.bar{position:sticky;top:0}}
+@media(max-width:860px){
+ .row{grid-template:"price tag" auto "body body" auto "meter meter" auto / minmax(0,1fr) auto;gap:10px 16px}
+ .price{font-size:26px}.tag{justify-self:end}}
+@media(max-width:700px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){padding-left:0;border-left:0}
+ .find{flex:1 1 100%;order:4}}
+@media(prefers-reduced-motion:no-preference){.track i{transition:left .7s cubic-bezier(.2,.7,.2,1)}}
+@media print{.bar{display:none}.row{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="mast wrap">
+ <p class="stamp" id="stamp"></p>
+ <h1 id="headline"></h1>
+ <p class="lede" id="lede"></p>
+ <div class="stats" id="stats"></div>
+</header>
+
+<div class="bar"><div class="wrap">
+ <nav class="tabs" id="tabs" aria-label="Lists"></nav>
+ <div class="chips" id="chips" role="group" aria-label="Filter by verdict"></div>
+ <label class="vh" for="find">Search items</label>
+ <input class="find" id="find" type="search" placeholder="Search items" autocomplete="off">
+</div></div>
+
+<main class="wrap" id="board"></main>
+
+<section class="wrap sec" id="notes-sec" hidden>
+ <header><h2>Notes</h2></header>
+ <div class="notes" id="notes"></div>
+</section>
+
+<section class="wrap sec">
+ <header><h2>How to read this</h2><p>Every verdict compares the price with its real history, not the crossed-out price.</p></header>
+ <dl class="legend">
+  <div><dt><span class="tag buy">Buy now</span></dt><dd>At or near its lowest price in a year, or well under what it usually costs.</dd></div>
+  <div><dt><span class="tag haggle">Make an offer</span></dt><dd>Used or local listing where the asking price is fair and a lower offer is realistic.</dd></div>
+  <div><dt><span class="tag fair">Fair price</span></dt><dd>Its normal price. Fine if you need it now; no reason to rush.</dd></div>
+  <div><dt><span class="tag wait">Wait</span></dt><dd>Above its usual price, or a better price is likely soon.</dd></div>
+  <div><dt><span class="tag skip">Skip</span></dt><dd>A fake discount, the wrong fit, or bad value next to another row.</dd></div>
+  <div><dt><span class="tag bought">Bought</span></dt><dd>Already purchased. Kept for the record.</dd></div>
+ </dl>
+</section>
+
+<footer class="wrap foot">Prices move. Confirm the price, seller and exact variant at checkout. Rows marked "not checked live" come from deal reports.</footer>
+
+<!-- The page's data. Each item sits on one line so a single row is easy to find and edit. -->
+<script type="application/json" id="deals-data">
+{"title":"Buy list","headline":"No data yet","lede":"Build this page with scripts/build.py from a deals.json file.","lists":[]}
+</script>
+
+<script>
+{
+const D = JSON.parse(document.getElementById('deals-data').textContent);
+const lists = D.lists || [];
+const state = {list: lists[0] && lists[0].id, filter: 'all', q: '', first: true};
+const $ = id => document.getElementById(id);
+
+// Data is always written as text, never markup, so a product name copied from a store page cannot inject HTML.
+const el = (tag, props, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) e.append(kid);
+  return e;
+};
+const href = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+const link = (text, url) => { const u = href(url); return u ? el('a', {href: u, target: '_blank', rel: 'noopener', text}) : text; };
+const money = n => new Intl.NumberFormat(D.locale || 'en-US', {style: 'currency', currency: D.currency || 'USD',
+  minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2}).format(n);
+const day = s => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || '');
+  return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}) : s; };
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+const VERDICT = {buy: 'Buy now', haggle: 'Make an offer', fair: 'Fair price', wait: 'Wait', skip: 'Skip', bought: 'Bought'};
+const GROUPS = [['all', 'All', () => true], ['buy', 'Buy now', v => v === 'buy'], ['haggle', 'Make an offer', v => v === 'haggle'],
+  ['fair', 'Fair price', v => v === 'fair'], ['hold', 'Wait or skip', v => v === 'wait' || v === 'skip'], ['bought', 'Bought', v => v === 'bought']];
+const verdict = it => VERDICT[it.verdict] ? it.verdict : 'fair';
+const itemsOf = list => (list.sections || []).flatMap(s => s.items || []);
+const total = items => items.reduce((sum, it) => sum + (typeof it.price === 'number' ? it.price * (it.qty || 1) : 0), 0);
+
+// "18% under usual" is the one number that says whether a price is a deal.
+const versusUsual = it => {
+  const avg = it.history && it.history.avg;
+  if (typeof it.price !== 'number' || !(avg > 0)) return null;
+  const d = (it.price - avg) / avg;
+  if (Math.abs(d) < 0.03) return {text: 'at its usual price'};
+  return d < 0 ? {text: Math.round(-d * 100) + '% under usual', under: true} : {text: Math.round(d * 100) + '% over usual'};
+};
+
+const meter = it => {
+  const h = it.history, p = it.price;
+  if (!h || typeof p !== 'number' || !(h.high > h.low)) return null;
+  const pos = v => Math.max(0, Math.min(100, (v - h.low) / (h.high - h.low) * 100)) + '%';
+  const dot = el('i');
+  if (state.first) { dot.style.left = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { dot.style.left = pos(p); })); }
+  else dot.style.left = pos(p);
+  const tick = h.avg > 0 ? el('u') : null;
+  if (tick) tick.style.left = 'calc(' + pos(h.avg) + ' - 1px)';
+  return el('div', {class: 'meter', role: 'img', 'aria-label': 'Now ' + money(p) + '. Lowest ' + money(h.low) +
+      (h.avg > 0 ? ', usual ' + money(h.avg) : '') + ', highest ' + money(h.high) + '.'},
+    el('div', {class: 'track'}, tick, dot),
+    el('div', {class: 'scale'}, el('span', {}, 'low', el('b', {text: money(h.low)})),
+      h.avg > 0 && el('span', {}, 'usual', el('b', {text: money(h.avg)})), el('span', {}, 'high', el('b', {text: money(h.high)}))));
+};
+
+const row = it => {
+  const v = verdict(it), vs = versusUsual(it);
+  const sub = it.priceNote ? {text: it.priceNote} : vs;
+  const open = v === 'buy' || v === 'haggle' || v === 'fair';
+  const meta = [it.store, it.condition, it.qty > 1 && 'qty ' + it.qty,
+    it.checked ? 'checked ' + day(it.checked) : open && 'not checked live'].filter(Boolean).join(' · ');
+  const extra = (it.links || []).filter(l => l && l.label);
+  return el('article', {class: 'row is-' + v},
+    el('div', {class: 'price'}, it.priceText || (typeof it.price === 'number' ? money(it.price) : '—'),
+      sub && el('small', {class: sub.under && 'under', text: sub.text})),
+    el('div', {class: 'body'},
+      el('div', {class: 'name'}, link(it.name, it.url)),
+      meta && el('div', {class: 'meta', text: meta}),
+      it.note && el('p', {class: 'note', text: it.note}),
+      extra.length > 0 && el('p', {class: 'more'}, 'Also: ', extra.flatMap((l, i) => [i ? ' · ' : '', link(l.label, l.url)]))),
+    el('span', {class: 'tag ' + v, text: VERDICT[v]}),
+    meter(it));
+};
+
+const render = () => {
+  const list = lists.find(l => l.id === state.list) || lists[0];
+  const when = new Date(D.updated);
+  $('stamp').textContent = D.updated ? 'Updated ' + (isNaN(when) ? D.updated :
+    when.toLocaleString(undefined, {weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})) : '';
+  $('headline').textContent = (list && list.headline) || D.headline || D.title || 'Buy list';
+  $('lede').textContent = (list && list.lede) || D.lede || '';
+  if (!list) { $('board').replaceChildren(el('p', {class: 'empty', text: 'This list is empty.'})); return; }
+
+  const all = itemsOf(list), by = fn => all.filter(it => fn(verdict(it)));
+  const buy = by(v => v === 'buy'), haggle = by(v => v === 'haggle'), hold = by(v => v === 'wait' || v === 'skip'), got = by(v => v === 'bought');
+  const stat = (big, label, sub, hot) => el('div', {class: hot ? 'stat hot' : 'stat'}, el('b', {text: big}), el('span', {text: label}), el('em', {text: sub}));
+  $('stats').replaceChildren(
+    stat(money(total(buy)), 'Buy now', plural(buy.length, 'real low'), buy.length > 0),
+    stat(String(haggle.length), 'To negotiate', 'used and local listings'),
+    stat(String(hold.length), 'Waiting', 'not a deal yet'),
+    stat(money(total(got)), 'Bought', plural(got.length, 'item')));
+
+  $('tabs').replaceChildren(...(lists.length > 1 ? lists.map(l => el('a', {href: '#' + l.id, text: l.name || l.id,
+    'aria-current': l.id === list.id && 'page', onclick: () => { state.list = l.id; state.filter = 'all'; render(); }})) : []));
+  $('tabs').hidden = lists.length < 2;
+
+  $('chips').replaceChildren(...GROUPS.filter(g => g[0] === 'all' || by(g[2]).length).map(g =>
+    el('button', {class: 'chip', type: 'button', 'aria-pressed': String(state.filter === g[0]),
+      onclick: () => { state.filter = g[0]; render(); }}, g[1], el('i', {text: by(g[2]).length}))));
+
+  const keep = GROUPS.find(g => g[0] === state.filter)[2], q = state.q.trim().toLowerCase();
+  const sections = (list.sections || []).map(s => {
+    const rows = (s.items || []).filter(it => keep(verdict(it)) &&
+      (!q || [it.name, it.store, it.note, s.name].join(' ').toLowerCase().includes(q)));
+    return rows.length && el('section', {class: 'sec', id: s.id},
+      el('header', {}, el('h2', {text: s.name}), s.hint && el('p', {text: s.hint}), el('span', {class: 'n', text: plural(rows.length, 'item')})),
+      rows.map(row));
+  }).filter(Boolean);
+  $('board').replaceChildren(...(sections.length ? sections : [el('p', {class: 'empty'}, 'Nothing matches.',
+    el('button', {type: 'button', text: 'Show everything', onclick: () => { state.filter = 'all'; state.q = ''; $('find').value = ''; render(); }}))]));
+
+  const notes = (list.notes || []).concat(D.notes || []);
+  $('notes').replaceChildren(...notes.map(n => el('div', {}, el('h3', {text: n.title}),
+    String(n.body || '').split(/\n{2,}/).map(p => el('p', {text: p})))));
+  $('notes-sec').hidden = !notes.length;
+  state.first = false;
+};
+
+const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (lists.some(l => l.id === id)) { state.list = id; return true; } };
+addEventListener('hashchange', () => { if (fromHash()) render(); });
+$('find').addEventListener('input', e => { state.q = e.target.value; render(); });
+fromHash();
+render();
+}
+</script>
+</body>
+</html>
