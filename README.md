@@ -77,6 +77,12 @@ Data format, in short (full example in [`examples/deals.json`](examples/deals.js
 
 It was written up after a Black Friday weekend of real shopping: a desk upgrade, a home server and gifts for three people. Most of `references/pitfalls.md` is a list of things that nearly went wrong, such as a "free power supply" bundle that had quietly ended, a refurbished drive with a 90-day guarantee on one site and five years on another, and a wishlist link that pointed at a kids' size.
 
+## Support
+
+If this saved you some time, you can buy me a coffee. It stays free either way.
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-187542?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/carsore)
+
 ## License
 
 MIT
